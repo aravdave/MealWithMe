@@ -57,6 +57,15 @@ export default function SignIn({ ...props }: UserAuthFormProps) {
 
   return (
     <div className="flex flex-col">
+      <div className="mb-4">
+        <Button
+          width="full"
+          colorScheme="orange"
+          onClick={() => signIn("test-login", { callbackUrl })}
+        >
+          🧪 Continue as Test User
+        </Button>
+      </div>
       <div className="flex flex-col">
         <Button
           leftIcon={<FcGoogle />}
