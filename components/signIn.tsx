@@ -1,5 +1,5 @@
 "use client";
-import { Button, ButtonGroup, Input, Text } from "@chakra-ui/react";
+import { Button, Input, Text } from "@chakra-ui/react";
 import { FcGoogle } from "react-icons/fc";
 import { signIn } from "next-auth/react";
 import React from "react";
@@ -9,7 +9,6 @@ import { userAuthSchema } from "@/lib/userAuthSchema";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/components/ui/use-toast";
-import { error } from "console";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 type FormData = z.infer<typeof userAuthSchema>;
@@ -34,7 +33,7 @@ export default function SignIn({ ...props }: UserAuthFormProps) {
 
     const signInResult = await signIn("email", {
       email: data.email.toLowerCase(),
-      callbackUrl: "/dashboard",
+      callbackUrl,
       redirect: false,
     });
 
@@ -63,7 +62,7 @@ export default function SignIn({ ...props }: UserAuthFormProps) {
           leftIcon={<FcGoogle />}
           onClick={() => {
             setGoogleLoading(true);
-            signIn("google", { callbackUrl: "/dashboard" });
+            signIn("google", { callbackUrl });
           }}
           isLoading={isGoogleLoading}
         >
